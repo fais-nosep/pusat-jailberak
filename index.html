@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUSAT JAILBREAK</title>
+    <!-- Tailwind CSS untuk Styling Cepat -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Hubungkan ke file CSS buatan kita -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ================= HALAMAN REGISTER ================= -->
+    <div id="view-register" class="page-view flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="glass-card p-8 rounded-2xl w-full max-w-md">
+            <h1 class="text-2xl font-bold text-center text-[#FFC700] mb-2">PUSAT JAILBREAK</h1>
+            <p class="text-center text-gray-400 text-sm mb-6">Pusat Penjualan Jailbreak AI Terpercaya</p>
+            
+            <div class="space-y-4">
+                <input type="text" id="reg-name" placeholder="Nama Lengkap" class="input-glass w-full p-3 rounded-xl">
+                <input type="number" id="reg-phone" placeholder="Nomor Telepon" class="input-glass w-full p-3 rounded-xl">
+                <input type="password" id="reg-pass" placeholder="Password" class="input-glass w-full p-3 rounded-xl">
+                <button onclick="handleRegister()" class="btn-primary font-bold w-full p-3 rounded-xl transition-colors">Daftar Akun</button>
+            </div>
+            <p class="text-center mt-4 text-sm text-gray-400">Sudah punya akun? <a href="#" onclick="switchView('view-login')" class="text-[#FFC700] hover:underline">Login</a></p>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN LOGIN ================= -->
+    <div id="view-login" class="page-view flex flex-col items-center justify-center min-h-screen p-4">
+        <div class="glass-card p-8 rounded-2xl w-full max-w-md">
+            <h1 class="text-2xl font-bold text-center text-[#FFC700] mb-2">LOGIN</h1>
+            <p class="text-center text-gray-400 text-sm mb-6">Masuk ke akun Anda</p>
+            
+            <div class="space-y-4">
+                <input type="number" id="log-phone" placeholder="Nomor Telepon" class="input-glass w-full p-3 rounded-xl">
+                <input type="password" id="log-pass" placeholder="Password" class="input-glass w-full p-3 rounded-xl">
+                <button onclick="handleLogin()" class="btn-primary font-bold w-full p-3 rounded-xl transition-colors">Masuk</button>
+            </div>
+            <p class="text-center mt-4 text-sm text-gray-400">Belum punya akun? <a href="#" onclick="switchView('view-register')" class="text-[#FFC700] hover:underline">Daftar</a></p>
+        </div>
+    </div>
+
+    <!-- ================= HALAMAN DASHBOARD ================= -->
+    <div id="view-dashboard" class="page-view flex-grow">
+        <header class="sticky top-0 z-50 glass-card px-4 py-4 flex justify-between items-center border-b-0 rounded-none">
+            <h1 class="text-lg font-bold text-[#FFC700]">PUSAT JAILBREAK</h1>
+            <div class="flex gap-4">
+                <i class="fa-solid fa-bell text-xl cursor-pointer hover:text-[#FFC700] transition-colors"></i>
+                <i class="fa-solid fa-arrow-right-from-bracket text-xl cursor-pointer hover:text-red-500 transition-colors" onclick="logout()" title="Logout"></i>
+            </div>
+        </header>
+
+        <main class="p-4 md:p-8 max-w-7xl mx-auto">
+            <h2 class="text-xl mb-6">Selamat Datang, <strong id="user-display-name">User</strong></h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Produk 1 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center transition-transform hover:scale-[1.02] duration-300">
+                    <i class="fa-solid fa-robot text-4xl mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Jailbreak DeepSeek</h3>
+                    <p class="text-[#FFC700] font-bold text-xl mb-4">Rp 50.000</p>
+                    <div class="text-sm text-gray-300 mb-6 bg-[#0B0B0B] px-3 py-1 rounded-full border border-gray-700">Stok : 35</div>
+                    <button onclick="buyProduct('Jailbreak DeepSeek', 50000)" class="btn-primary font-bold w-full py-3 rounded-xl">Pesan Sekarang</button>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center transition-transform hover:scale-[1.02] duration-300">
+                    <i class="fa-solid fa-message text-4xl mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Jailbreak ChatGPT</h3>
+                    <p class="text-[#FFC700] font-bold text-xl mb-4">Rp 75.000</p>
+                    <div class="text-sm text-gray-300 mb-6 bg-[#0B0B0B] px-3 py-1 rounded-full border border-gray-700">Stok : 50</div>
+                    <button onclick="buyProduct('Jailbreak ChatGPT', 75000)" class="btn-primary font-bold w-full py-3 rounded-xl">Pesan Sekarang</button>
+                </div>
+
+                <!-- Produk 3 (Stok Habis) -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center opacity-60">
+                    <i class="fa-solid fa-microchip text-4xl mb-4"></i>
+                    <h3 class="text-lg font-semibold mb-2">Jailbreak Gemini</h3>
+                    <p class="text-[#FFC700] font-bold text-xl mb-4">Rp 60.000</p>
+                    <div class="text-sm text-red-400 mb-6 bg-[#0B0B0B] px-3 py-1 rounded-full border border-red-900/50">Stok Habis</div>
+                    <button disabled class="bg-gray-700 text-gray-400 font-bold w-full py-3 rounded-xl cursor-not-allowed">Pesan Sekarang</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= HALAMAN PEMBAYARAN ================= -->
+    <div id="view-payment" class="page-view flex-grow p-4 md:p-8">
+        <header class="glass-card px-4 py-4 mb-6 flex items-center rounded-2xl">
+            <i class="fa-solid fa-arrow-left text-xl cursor-pointer hover:text-[#FFC700] mr-4 transition-colors" onclick="switchView('view-dashboard')"></i>
+            <h1 class="text-lg font-bold">Pembayaran</h1>
+        </header>
+
+        <div class="max-w-md mx-auto glass-card rounded-2xl p-6">
+            <div class="space-y-3 mb-6 text-sm border-b border-gray-700 pb-4">
+                <div class="flex justify-between"><span>Produk</span> <strong id="pay-product">...</strong></div>
+                <div class="flex justify-between"><span>Harga</span> <strong id="pay-price">...</strong></div>
+                <div class="flex justify-between"><span>Fee Admin</span> <strong>Rp 305</strong></div>
+                <div class="flex justify-between text-[#FFC700] font-bold text-lg pt-3">
+                    <span>Total</span> <span id="pay-total">...</span>
+                </div>
+            </div>
+
+            <!-- Gambar QRIS -->
+            <div class="bg-[#0B0B0B] p-4 rounded-xl flex justify-center mb-6 border border-gray-800">
+                <img src="https://files.catbox.moe/42t63q.jpg" alt="QRIS" class="w-48 h-48 object-cover rounded-lg">
+            </div>
+
+            <div class="text-center mb-6">
+                <p class="text-xs text-gray-400 mb-1">ID PESANAN</p>
+                <p class="font-bold tracking-widest" id="pay-id">PJ-00000000</p>
+                <p class="mt-2 text-sm text-[#FFC700]"><i class="fa-solid fa-clock mr-1"></i> Belum Dibayar</p>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="confirmPayment()" class="bg-white text-[#0B0B0B] hover:bg-gray-200 font-bold py-3 rounded-xl transition-colors">Saya Sudah Bayar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hubungkan ke file JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
